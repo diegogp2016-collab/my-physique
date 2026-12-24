@@ -142,3 +142,72 @@ Boniato asado|200 90 2 21 0.2
 Pechuga de pollo cruda|150 120 22.5 0 2.6
 Arroz blanco seco|80 365 7 80 0.7
 Pasta seca|90 370 13 75 1.5`.split('\n').map(line=>{const [name,n]=line.split('|');const [grams,kcal,protein,carbs,fat]=n.split(' ').map(Number);return {name,grams,kcal,protein,carbs,fat}})
+// Append only. Saved recipes use stable indices.
+for(const row of `Naranja pelada|150 47 0.9 12 0.1
+Pera|170 57 0.4 15 0.1
+Kiwi pelado|80 61 1.1 15 0.5
+Uvas|100 69 0.7 18 0.2
+Arándanos|100 57 0.7 14 0.3
+Frambuesas|100 52 1.2 12 0.7
+Sandía|200 30 0.6 8 0.2
+Melón|200 34 0.8 8 0.2
+Melocotón|150 39 0.9 10 0.3
+Piña|150 50 0.5 13 0.1
+Mango|165 60 0.8 15 0.4
+Mandarina|90 53 0.8 13 0.3
+Cerezas|100 63 1.1 16 0.2
+Limón|60 29 1.1 9 0.3
+Zanahoria|80 41 0.9 10 0.2
+Pepino|150 15 0.7 3.6 0.1
+Pimiento rojo|100 31 1 6 0.3
+Espinacas|100 23 2.9 3.6 0.4
+Lechuga|80 15 1.4 2.9 0.2
+Champiñones|120 22 3.1 3.3 0.3
+Calabacín|180 17 1.2 3.1 0.3
+Cebolla|80 40 1.1 9 0.1
+Maíz dulce|90 96 3.4 21 1.5
+Guisantes cocidos|120 84 5.4 16 0.2
+Huevos revueltos|120 149 10 1.6 11
+Huevo frito|55 196 14 0.8 15
+Jamón serrano|40 241 31 0.5 13
+Jamón cocido|50 110 18 2 3
+Queso curado|35 410 25 1 34
+Mozzarella|60 280 22 3 21
+Leche entera|250 61 3.2 4.8 3.3
+Bebida de soja sin azúcar|250 33 3.3 0.7 1.8
+Café solo|60 2 0.1 0 0
+Café con leche sin azúcar|180 32 1.9 3.1 1.3
+Zumo de naranja|200 45 0.7 10 0.2
+Granola|45 450 10 64 17
+Cereales de maíz|35 357 7 84 0.4
+Tostada de pan|35 280 9 53 4
+Tortitas de arroz|8 387 8 82 3
+Sándwich de jamón y queso|150 245 13 25 10
+Chocolate negro|20 600 8 46 43
+Galletas|30 470 7 69 19
+Croissant|65 406 8 46 21
+Pistachos pelados|30 562 20 28 45
+Dátiles|20 282 2.5 75 0.4
+Semillas de chía|15 486 17 42 31
+Mantequilla|10 717 0.9 0.1 81
+Azúcar|5 400 0 100 0
+Gambas cocidas|120 99 24 0.2 0.3
+Tortilla de trigo|60 310 8 52 8
+Ternera picada cocinada|150 250 26 0 16
+Pechuga de pollo asada|160 165 31 0 3.6
+Porridge de avena con agua|250 71 2.5 12 1.5
+Gazpacho|250 45 1 4 2.8
+Yogur skyr natural|150 63 11 4 0.2
+Queso cottage|150 98 11 3.4 4.3
+Tostada de aguacate|120 210 6 24 10
+Pan de molde|30 265 9 49 3
+Pavo en lonchas|60 100 18 3 2
+Pasta con tomate|250 145 5 26 2.5
+Sardinas en aceite escurridas|90 208 25 0 11
+Leche desnatada|250 34 3.4 5 0.1
+Cuscús cocido|180 112 3.8 23 0.2
+Tortitas de avena|150 190 9 25 6
+Agua|250 0 0 0 0`.split('\n')){
+ const [name,n]=row.split('|'),[grams,kcal,protein,carbs,fat]=n.split(' ').map(Number);
+ foodTable.push({name,grams,kcal,protein,carbs,fat})
+}

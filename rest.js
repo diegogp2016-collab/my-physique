@@ -25,21 +25,21 @@ function restLabel(){
 }
 function startRest(n,expand=true){
  if(!n){stopRest();return}
- timer={phase:'running',total:n*1000,end:Date.now()+n*1000,left:0,tag:restLabel()};persistRest();tick();
+ if(prefs.sound!==false)prepareBell();timer={phase:'running',total:n*1000,end:Date.now()+n*1000,left:0,tag:restLabel()};persistRest();tick();updateWake();
  if(expand&&!$('restSheet').open)$('restSheet').showModal()
 }
 function openClock(){
  if(!activeRest()&&timer.phase!=='ready')return startRest(restPref()||90);
  tick();$('restSheet').showModal()
 }
-function stopRest(){timer={phase:'idle',total:0,left:0,end:0,tag:''};persistRest();if($('restSheet').open)$('restSheet').close();tick()}
+function stopRest(){timer={phase:'idle',total:0,left:0,end:0,tag:''};persistRest();if($('restSheet').open)$('restSheet').close();tick();updateWake()}
 function remain(){return timer.phase==='paused'?timer.left:Math.max(0,timer.end-Date.now())}
 function toggleRest(){
  if(timer.phase==='ready'){startRest(Math.ceil(timer.total/1000));return}
  if(!activeRest()||!remain())return tick();
  if(timer.phase==='paused'){timer.end=Date.now()+timer.left;timer.phase='running'}
  else{timer.left=remain();timer.phase='paused'}
- persistRest();tick()
+ persistRest();tick();updateWake()
 }
 function adjustRest(s){
  if(timer.phase==='ready'&&s>0)return startRest(s);
@@ -48,14 +48,14 @@ function adjustRest(s){
  timer.total=Math.max(1000,timer.total+delta);
  timer.end=Date.now()+next;timer.left=next;
  if(next===0)timer.phase='running';
- persistRest();tick()
+ persistRest();tick();updateWake()
 }
 function ringMarkup(){
  return `<div class="flex sheetTop"><div class="eyebrow">Descanso</div><button onclick="$('restSheet').close()" aria-label="Minimizar">⌄</button></div>
  <p id="restTag"></p><div id="bigDial" class="dial"><div><small id="restState" role="status"></small><b id="clock">00:00</b><small id="restTotal"></small></div></div>
  <div class="flex controls"><button id="lessRest" onclick="adjustRest(-15)">−15 s</button><button class="primary" id="pauseRest" onclick="toggleRest()">Pausa</button><button onclick="adjustRest(15)">+15 s</button></div>
  <div class="toggle durations">${[60,90,120,180].map(n=>`<button onclick="startRest(${n})">${timeString(n)}</button>`).join('')}</div>
- <button id="skipRest" class="wide" onclick="stopRest()">Saltar descanso</button>`
+ <button id="skipRest" class="wide" onclick="stopRest()">Saltar descanso</button>${alertOptions()}`
 }
 function tick(){
  const chip=$('restChip');
@@ -64,7 +64,13 @@ function tick(){
  if($('beginRest')&&tab===1&&detail)$('beginRest').textContent=activeRest()?'Ver reloj':timer.phase==='ready'?'Descanso terminado':'Iniciar '+timeString(restPref()||90);
  if(chip.hidden)return;
  const ms=remain(),seconds=Math.ceil(ms/1000);
- if(!ms&&activeRest()){timer.phase='ready';persistRest()}
+ if(!ms&&activeRest()){
+  timer.phase='ready';persistRest();updateWake();
+  if(Date.now()-timer.end<6000)chime()
+ }
+ $('sendClock').disabled=timer.phase!=='running';
+ const status=timer.sent?'Envío solicitado. Comprueba Reloj. Los cambios aquí no se aplican allí.':'Requiere el atajo «Descanso MP».';
+ if($('sentClock').textContent!==status)$('sentClock').textContent=status;
  const ready=timer.phase==='ready',paused=timer.phase==='paused',txt=timeString(seconds);
  const color=ready?'#caff54':paused?'#bbc2ca':seconds<=10?'#ffbb6c':'#caff54';
  for(const el of [chip,$('bigDial')]){
